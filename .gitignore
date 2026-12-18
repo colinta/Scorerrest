@@ -1,2 +1,5 @@
-/Pods/
-/assets/
+.DS_Store
+DerivedData/
+build/
+xcuserdata/
+*.xcresult
