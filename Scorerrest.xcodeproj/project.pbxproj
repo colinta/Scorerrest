@@ -11,6 +11,7 @@
 		1D5346371D93212C007DDD5D /* restart@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D5346351D93212C007DDD5D /* restart@2x.png */; };
 		1D5346381D93212C007DDD5D /* undo@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 1D5346361D93212C007DDD5D /* undo@2x.png */; };
 		1DA18E341DB940B7000231CC /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA18E241DB940B7000231CC /* AppDelegate.swift */; };
+		1DA18E481DB940C2000231CC /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA18E481DB940B7000231CC /* SceneDelegate.swift */; };
 		1DA18E351DB940B7000231CC /* Array.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA18E251DB940B7000231CC /* Array.swift */; };
 		1DA18E361DB940B7000231CC /* Box.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA18E261DB940B7000231CC /* Box.swift */; };
 		1DA18E371DB940B7000231CC /* DigitalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DA18E271DB940B7000231CC /* DigitalView.swift */; };
@@ -53,6 +54,7 @@
 		1D5346351D93212C007DDD5D /* restart@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "restart@2x.png"; path = "Resources/restart@2x.png"; sourceTree = "<group>"; };
 		1D5346361D93212C007DDD5D /* undo@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = "undo@2x.png"; path = "Resources/undo@2x.png"; sourceTree = "<group>"; };
 		1DA18E241DB940B7000231CC /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1DA18E481DB940B7000231CC /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		1DA18E251DB940B7000231CC /* Array.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Array.swift; sourceTree = "<group>"; };
 		1DA18E261DB940B7000231CC /* Box.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Box.swift; sourceTree = "<group>"; };
 		1DA18E271DB940B7000231CC /* DigitalView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DigitalView.swift; sourceTree = "<group>"; };
@@ -168,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				1DA18E241DB940B7000231CC /* AppDelegate.swift */,
+				1DA18E481DB940B7000231CC /* SceneDelegate.swift */,
 				1DA18E251DB940B7000231CC /* Array.swift */,
 				1DA18E261DB940B7000231CC /* Box.swift */,
 				1DA18E271DB940B7000231CC /* DigitalView.swift */,
@@ -354,6 +357,7 @@
 			files = (
 				1DA18E3C1DB940B7000231CC /* Player.swift in Sources */,
 				1DA18E341DB940B7000231CC /* AppDelegate.swift in Sources */,
+				1DA18E481DB940C2000231CC /* SceneDelegate.swift in Sources */,
 				1DA18E351DB940B7000231CC /* Array.swift in Sources */,
 				1DA18E3D1DB940B7000231CC /* PlayerTableHelper.swift in Sources */,
 				1DA18E391DB940B7000231CC /* Keyboard.swift in Sources */,
@@ -389,7 +393,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				INFOPLIST_FILE = Support/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colinta.Scorerrest;
@@ -414,7 +418,7 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_NO_COMMON_BLOCKS = YES;
 				INFOPLIST_FILE = Support/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MTL_ENABLE_DEBUG_INFO = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.colinta.Scorerrest;
