@@ -1,0 +1,7 @@
+// Shared defaults. Put your own values in Local.xcconfig, which git ignores:
+//   cp Local.xcconfig.example Local.xcconfig
+
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.Scorerrest
+
+#include? "Local.xcconfig"

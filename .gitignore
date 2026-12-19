@@ -3,3 +3,4 @@ DerivedData/
 build/
 xcuserdata/
 *.xcresult
+Local.xcconfig
