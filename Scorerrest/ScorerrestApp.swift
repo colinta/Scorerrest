@@ -2,7 +2,7 @@ import SwiftUI
 
 @main
 struct ScorerrestApp: App {
-    @State private var game = Game()
+    @State private var game = Game(storage: GameStorage())
 
     var body: some Scene {
         WindowGroup {

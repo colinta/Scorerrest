@@ -3,8 +3,8 @@ import SwiftUI
 /// A column for each player: their name and score, above a tally on lined paper.
 struct ScoreboardView: View {
     @Environment(Game.self) private var game
-    @Binding var isShowingPlayers: Bool
-    @State private var tallyPosition = ScrollPosition(edge: .top)
+    let editPlayers: (() -> Void)?
+    @State private var tallyPosition = ScrollPosition(edge: .bottom)
 
     var body: some View {
         GeometryReader { geometry in
@@ -13,7 +13,7 @@ struct ScoreboardView: View {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal) {
                     VStack(alignment: .leading, spacing: 0) {
-                        header
+                        PlayerNames(editPlayers: editPlayers)
                         tallies(minHeight: geometry.size.height - Metrics.playerSize.height)
                             // The paper's lines run through the margins, to the edges of the screen.
                             .padding(.horizontal, -Metrics.spacing)
@@ -24,7 +24,7 @@ struct ScoreboardView: View {
                 .contentMargins(.horizontal, Metrics.spacing, for: .scrollContent)
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
-                .onChange(of: game.selectedPlayerID) { _, playerID in
+                .onChange(of: game.selectedPlayerID, initial: true) { _, playerID in
                     withAnimation { proxy.scrollTo(playerID) }
                 }
             }
@@ -33,25 +33,6 @@ struct ScoreboardView: View {
         .clipped()
         .onChange(of: game.tally.count) {
             withAnimation { tallyPosition.scrollTo(edge: .bottom) }
-        }
-    }
-
-    private var header: some View {
-        HStack(spacing: 0) {
-            ForEach(game.players) { player in
-                PlayerHeader(
-                    name: player.name,
-                    score: game.runningScores(for: player.id).last?.total,
-                    isSelected: player.id == game.selectedPlayerID
-                ) {
-                    game.select(player.id)
-                }
-                .id(player.id)
-            }
-
-            Button("+") { isShowingPlayers = true }
-                .buttonStyle(.key(.green, size: Metrics.playerSize))
-                .accessibilityLabel("Add or remove players")
         }
     }
 
@@ -77,35 +58,6 @@ struct ScoreboardView: View {
             withAnimation { tallyPosition.scrollTo(edge: .bottom) }
         }
         .scrollBounceBehavior(.basedOnSize)
-    }
-}
-
-private struct PlayerHeader: View {
-    let name: String
-    let score: Int?
-    let isSelected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 0) {
-                Text(name)
-                if let score {
-                    Text(score.formatted())
-                }
-            }
-            .font(.display)
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-            .foregroundStyle(.black)
-            .padding(.horizontal, 4)
-            .frame(width: Metrics.playerSize.width, height: Metrics.playerSize.height)
-            // Backgrounds extend into the safe area by default, which is under the status bar.
-            .background(isSelected ? Color.playerHighlight : .clear, ignoresSafeAreaEdges: [])
-            .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

@@ -32,8 +32,6 @@ struct PlayersView: View {
                             .buttonStyle(.borderless)
                             .disabled(isNameBlank)
                     }
-                } footer: {
-                    Text("Players who are switched off sit out of the current game, but keep their scores. Deleting a player also deletes their scores.")
                 }
             }
             .environment(\.editMode, .constant(.active))

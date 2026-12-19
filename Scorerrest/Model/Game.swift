@@ -1,15 +1,15 @@
 import SwiftUI
 
 struct Player: Identifiable, Hashable {
-    let id = UUID()
+    var id = UUID()
     var name: String
     /// Players can sit out of the current game without leaving the roster.
     var isPlaying = true
 }
 
 /// One score in the tally: who it belongs to, and how much it was worth.
-struct TallyEntry: Identifiable, Hashable {
-    let id = UUID()
+struct TallyEntry: Identifiable, Hashable, Codable {
+    var id = UUID()
     let playerID: Player.ID
     let amount: Int
 }
@@ -26,21 +26,51 @@ final class Game {
     /// The most that fits on the digit display.
     static let scoreLimit = 999_999_999
 
-    /// Everyone who could play, in order. This is remembered between launches.
-    private(set) var roster: [Player] {
-        didSet { RosterStorage.save(roster) }
-    }
-    private(set) var selectedPlayerID: Player.ID?
-    /// Every score, for all players, in the order they were entered.
-    private(set) var tally: [TallyEntry] = []
-    /// The score being edited.
-    private(set) var score = 0
-    /// Amounts stored with M+, to be added to `score` when it is committed.
-    private(set) var memory: [Int] = []
+    // Every change to the game's state is saved, so that it's still there after the app is closed.
 
-    init(roster: [Player] = RosterStorage.load()) {
+    /// Everyone who could play, in order.
+    private(set) var roster: [Player] {
+        didSet { storage?.save(roster) }
+    }
+    private(set) var selectedPlayerID: Player.ID? {
+        didSet { saveGame() }
+    }
+    /// Every score, for all players, in the order they were entered.
+    private(set) var tally: [TallyEntry] {
+        didSet { saveGame() }
+    }
+    /// The score being edited.
+    private(set) var score: Int {
+        didSet { saveGame() }
+    }
+    /// Amounts stored with M+, to be added to `score` when it is committed.
+    private(set) var memory: [Int] {
+        didSet { saveGame() }
+    }
+
+    @ObservationIgnored private let storage: GameStorage?
+
+    /// Continues the saved game.
+    convenience init(storage: GameStorage) {
+        self.init(roster: storage.loadRoster(), state: storage.loadGame(), storage: storage)
+    }
+
+    /// A game without any storage isn't saved.
+    init(roster: [Player], state: GameState = GameState(), storage: GameStorage? = nil) {
+        let playing = roster.filter(\.isPlaying)
+        let rosterIDs = Set(roster.map(\.id))
+        self.storage = storage
         self.roster = roster
-        selectedPlayerID = players.first?.id
+        selectedPlayerID = (playing.first { $0.id == state.selectedPlayerID } ?? playing.first)?.id
+        tally = state.tally.filter { rosterIDs.contains($0.playerID) }
+        score = state.score
+        memory = state.memory
+    }
+
+    private func saveGame() {
+        storage?.save(
+            GameState(selectedPlayerID: selectedPlayerID, tally: tally, score: score, memory: memory)
+        )
     }
 
     /// The players in the current game.
