@@ -4,17 +4,27 @@ import SwiftUI
 struct ControlsView: View {
     @Environment(Game.self) private var game
     @Binding var isKeypadVisible: Bool
+    /// Keeps the number pad visible, above the other controls, without a key to toggle it.
+    let isKeypadPinned: Bool
     @Binding var isShowingPlayers: Bool
     @State private var isConfirmingRestart = false
 
     var body: some View {
-        VStack(spacing: Metrics.spacing) {
-            displayRow
-            memoryRow
-            stepperRow
-            if isKeypadVisible {
+        VStack(spacing: 0) {
+            // Centered in the space above the other controls.
+            if isKeypadPinned {
+                Spacer(minLength: Metrics.spacing)
                 KeypadView()
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                Spacer(minLength: Metrics.spacing)
+            }
+            VStack(spacing: Metrics.spacing) {
+                displayRow
+                memoryRow
+                stepperRow
+                if isKeypadVisible && !isKeypadPinned {
+                    KeypadView()
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
         }
         .padding(.horizontal, Metrics.spacing)
@@ -66,6 +76,10 @@ struct ControlsView: View {
             }
             .buttonStyle(.key(.gray))
             .accessibilityLabel(isKeypadVisible ? "Hide number pad" : "Show number pad")
+            // Its space is kept, so that the stepper stays centered.
+            .opacity(isKeypadPinned ? 0 : 1)
+            .disabled(isKeypadPinned)
+            .accessibilityHidden(isKeypadPinned)
 
             ScoreStepper()
                 .frame(maxWidth: .infinity)

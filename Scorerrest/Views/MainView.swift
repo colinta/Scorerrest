@@ -2,8 +2,6 @@ import SwiftUI
 
 struct MainView: View {
     @State private var isKeypadVisible = false
-    /// There's always room for the number pad below iPhone Duo's fold, so it starts out visible.
-    @State private var isKeypadVisibleBelowFold = true
     @State private var isShowingPlayers = false
     @State private var displayShape = DisplayShape()
 
@@ -47,10 +45,11 @@ struct MainView: View {
             VStack(spacing: 0) {
                 if fold != nil {
                     PlayerSelector { isShowingPlayers = true }
-                    Spacer(minLength: 0)
                 }
                 ControlsView(
-                    isKeypadVisible: fold == nil ? $isKeypadVisible : $isKeypadVisibleBelowFold,
+                    isKeypadVisible: $isKeypadVisible,
+                    // There's always room for the number pad on wide screens, and below Duo's fold.
+                    isKeypadPinned: isWide || fold != nil,
                     isShowingPlayers: $isShowingPlayers
                 )
                 .frame(maxWidth: Metrics.controlsMaxWidth)
